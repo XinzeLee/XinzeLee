@@ -52,7 +52,7 @@
     <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/generated/lab-mobile-light.svg" />
     <source media="(max-width: 600px)" srcset="assets/generated/lab-mobile-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/generated/lab-light.svg" />
-    <img src="assets/generated/lab-dark.svg" width="850" alt="ASTRA Lab: Next-generation AI for Semiconductors and power elecTronics - Research and Advancements; animated galaxy without text" />
+    <img src="assets/generated/lab-dark.svg" width="850" alt="ASTRA Lab: Next-generation AI for Semiconductors and power elecTronics - Research and Advancements; Ad Astra Per Aspera: To the Stars through Hardships" />
   </picture>
 </p>
 

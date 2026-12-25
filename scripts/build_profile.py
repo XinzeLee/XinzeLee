@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 from pathlib import Path
@@ -165,14 +166,16 @@ def lab(theme, mobile):
                  t["ink"], family=SERIF, extra='font-style="italic"')
     body += text(x, y + 184, "To the Stars through Hardships", 13 if mobile else 14,
                  t["mute"], family=SERIF)
-    galaxy = galaxy_source(theme)
-    galaxy.set("x", "20" if mobile else "472")
-    galaxy.set("y", "246" if mobile else "0")
-    galaxy.set("width", "350" if mobile else "300")
-    galaxy.set("height", "358" if mobile else "307")
-    body += ET.tostring(galaxy, encoding="unicode")
-    return svg(width, height, body, "ASTRA Lab — animated spiral galaxy",
-               desc="ASTRA Lab: Next-generation AI for Semiconductors and power elecTronics - Research and Advancements. Ad Astra Per Aspera. To the Stars through Hardships. Decorative, label-free animated spiral galaxy adapted from Vinícius Melo.")
+    if mobile:
+        plate = (UPSTREAM / f"galaxy-mobile-{theme}.webp").read_bytes()
+        data = base64.b64encode(plate).decode("ascii")
+        body += f'<image x="20" y="246" width="350" height="358" href="data:image/webp;base64,{data}"/>'
+    else:
+        galaxy = galaxy_source(theme)
+        galaxy.attrib.update(x="472", y="0", width="300", height="307")
+        body += ET.tostring(galaxy, encoding="unicode")
+    return svg(width, height, body, "ASTRA Lab — spiral galaxy",
+               desc="ASTRA Lab: Next-generation AI for Semiconductors and power elecTronics - Research and Advancements. Ad Astra Per Aspera. To the Stars through Hardships. Decorative spiral galaxy adapted from Vinícius Melo.")
 
 
 def slogan(mobile):
@@ -196,10 +199,17 @@ def slogan(mobile):
       @media(prefers-reduced-motion:reduce){{.sweep{{animation:none;transform:translateX({width * 1.2}px)}}
         .paper-world,.chinese-reveal,.english-reveal{{animation:none;opacity:1}}
         .night-stars,.beam{{animation:none;opacity:0}}}}
-    '''
-    defs = ('<linearGradient id="night" x2="0" y2="1"><stop stop-color="#0b1524"/>'
+    '''.rstrip() + "\n"
+    if mobile:
+        # Light the paper and sweep a narrow beam; no animated mask on phones.
+        style += '''
+          .paper-world{animation-name:mobile-dawn}
+          @keyframes mobile-dawn{0%,2%,89%,100%{opacity:0}22.222%,66.667%{opacity:1}}
+          @media(prefers-reduced-motion:reduce){.paper-world{animation:none;opacity:1}}
+        '''
+    defs = ('<linearGradient id="night" x2="0" y2="100%"><stop stop-color="#0b1524"/>'
             '<stop offset="1" stop-color="#19344e"/></linearGradient>'
-            '<linearGradient id="morning" x2="0" y2="1"><stop stop-color="#e5f0fc"/>'
+            '<linearGradient id="morning" x2="0" y2="100%"><stop stop-color="#e5f0fc"/>'
             '<stop offset=".55" stop-color="#f6faff"/>'
             '<stop offset="1" stop-color="#ffffff"/></linearGradient>'
             '<linearGradient id="reveal"><stop stop-color="white"/>'
@@ -222,7 +232,7 @@ def slogan(mobile):
     body += '<g class="night-stars" fill="#b9d8f5">'
     for px, py, radius in ((.08, .22, .7), (.16, .75, .8), (.28, .32, .5), (.65, .18, .6), (.85, .69, .7), (.93, .29, .8)):
         body += f'<circle cx="{width * px:.1f}" cy="{height * py:.1f}" r="{radius}"/>'
-    body += '</g><g class="paper-world"><g mask="url(#moon-mask)">'
+    body += '</g><g class="paper-world">' + ('<g>' if mobile else '<g mask="url(#moon-mask)">')
     body += f'<rect width="{width}" height="{height}" fill="url(#morning)"/>'
     if mobile:
         # Small fixed specks keep the paper feel without per-frame turbulence work.
@@ -249,7 +259,8 @@ def slogan(mobile):
         body += '</g>'
     body += '</g></g></g>'
     body += f'<g class="beam" transform="rotate(-24 {center} {height / 2})"><g class="sweep">'
-    body += f'<rect x="-{width * .08}" y="-{height * 4}" width="{width * .4}" height="{height * 9}" fill="url(#moonbeam)"/>'
+    beam_height = height + width * .65 if mobile else height * 9
+    body += f'<rect x="-{width * .08}" y="{(height - beam_height) / 2}" width="{width * .4}" height="{beam_height}" fill="url(#moonbeam)"/>'
     body += '</g></g></g>'
     return svg(width, height, body, "知行合一 - Unity of Knowledge and Action", defs,
                "Diagonal moonlight reveals calligraphy on fine silver-blue paper. Four seconds to reveal, eight seconds to read, four seconds fading to darkness, two seconds of night. Reduced motion displays the slogan immediately.")
@@ -312,7 +323,7 @@ def readme():
     return ('<!-- Xinze Li profile. Local SVGs; visit count is served live by the site counter. -->\n'
             '<p align="center">\n' + picture("header", "Xinze Li — Researcher, Educator, Engineer in AI for Power Electronics and Semiconductor Fabrication") + '\n</p>\n\n'
             '<p align="center">\n' + '\n'.join(links) + '\n</p>\n\n'
-            '<p align="center">\n' + picture("lab", "ASTRA Lab: Next-generation AI for Semiconductors and power elecTronics - Research and Advancements; animated galaxy without text") + '\n</p>\n\n'
+            '<p align="center">\n' + picture("lab", "ASTRA Lab: Next-generation AI for Semiconductors and power elecTronics - Research and Advancements; Ad Astra Per Aspera: To the Stars through Hardships") + '\n</p>\n\n'
             '<p align="center">\n' + picture("slogan", "知行合一 - Unity of Knowledge and Action; darkness-to-dawn animation") + '\n</p>\n\n'
             '<!-- Galaxy animation adapted from https://github.com/vinimlo/galaxy-profile, GPL-3.0. See ATTRIBUTION.md. -->\n')
 
