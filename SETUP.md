@@ -12,10 +12,7 @@ The preview controls are local review tools; they are not part of the README.
 
 ## Publish
 
-Copy `README.md`, `assets/`, `scripts/build_profile.py`,
-`.github/workflows/profile.yml`, `LICENSE`, and `ATTRIBUTION.md` into the public
-**XinzeLee/XinzeLee** profile repository. The profile repository must have
-the same name as your GitHub username. Nothing has been published by this build.
+Push the tracked profile files to `XinzeLee/XinzeLee`. The local `.legacy/` archive is ignored.
 
 ## Refresh
 
@@ -37,9 +34,9 @@ forks; it does not mean the number of repositories you have starred.
 - Monospace name and cycling role; fixed research fields underneath.
 - Four clickable links with consistent 18 px outline icons and labels.
 - Serif ASTRA text beside the label-free, original animated spiral.
-- Mobile stacks the lab text over the galaxy; the research fields wrap cleanly.
+- Mobile stacks the lab text over a still of the galaxy; the research fields wrap cleanly.
 - Slogan loops for 18 seconds: 4 s diagonal moonlight reveal, 8 s hold, 4 s dusk, 2 s night.
-- Roles cycle in 9 seconds. Acronym letters A/S/T/R/A are underlined in the lab expansion.
+- Roles cycle in 6 seconds. Acronym letters A/S/T/R/A are underlined in the lab expansion.
 - Slogan lettering is vector artwork; no visitor font installation is needed.
 - `scripts/export_lettering.ps1` is an optional Windows authoring step to change
   the slogan lettering. Normal generation uses the checked-in outlines in

@@ -7,7 +7,7 @@ The spiral galaxy animation is adapted from **Vinícius Melo**:
 - Source snapshot: https://github.com/vinimlo/vinimlo/tree/main/assets/generated
 - Renderer: https://github.com/vinimlo/vinimlo/blob/main/generator/plates/galaxy.py
 - License: GNU General Public License v3.0, preserved in `LICENSE`.
-- Original SVGs and renderer were retrieved on 2026-10-04 and are preserved in `assets/upstream`.
+- The desktop SVG sources are preserved in `assets/upstream`. Mobile uses WebP stills rendered from the same galaxy at 7.25 seconds.
 
 The adaptation removes eight groups of outlined text (identity, focus areas,
 and repository labels), along with their unused font outlines. The particle
@@ -17,7 +17,7 @@ to visualize Xinze Li's repository data.
 
 The new header, links, icons, slogan animation, responsive layout, generator,
 and preview are project-local additions, distributed under the same GPL-3.0
-license. No raster artwork or external typing/badge service is required.
+license.
 
 The slogan's Chinese brush lettering and italic English serif are stored as
 vector artwork in `assets/lettering.json`; no font files are distributed.
